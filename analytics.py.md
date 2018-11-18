@@ -12,7 +12,7 @@ The MapChunk was proposed by a different GitHub user here in order to handle som
 * `Height`
 * `x_start`
 * `y_start`
-* `cell_data` - a 2 dimensional array that I've forgotten the original purpose of
+* `cell_data` - a 2 dimensional array holding the halite content of each x/y position
 * `has_shipyard`
 * `has_dropoff`
 
