@@ -10,6 +10,15 @@ I'm thinking at this point that it might be best to start implementing a little 
 
 That reminds me, there really needs to be something written to parse the log file into more sane data tabulation, as well.  This would, of course, require standardizing the logging facilities a bit more than is currently done.
 
+## Specifics regarding ship mission routines
+
+While the `turn > (Max_Scuttle_Time - (len(me.get_ships()) * 2))`, the following is executed:
+1. Starting in _nightMiner.py_, the current ship, when generated, will have no `current_assignments` entry for its corresponding `id`.  This will cause it to skip the conditional processing for mining/scooting/dropoff and land in the `except` clause, where the return from the following is added to the _command_queue_: `seek_n_nav.StartUp.get_initial_minimum_distance(ship, me, game_map, turn, ke)`.  **NOTE**: the _ke_ is vestigial, from when I still needed to look at the exception data.
+2. Within `get_initial_minimum_distance()`, the `ShipHistory` is created and stashed appropriately in `current_assignments`.  Primary mission is _mining_, secondary _in_transit_.  A profitable direction is determined, the ship's new destination is set for `Initial_Scoot_Distance`'s moves in that direction, and the command is returned to move in that direction.
+3. After the `try` statement, the first conditional will match due to _primary_mission_ being `glo.Missions.mining`.  This will send execution to `core_processing.Core.primary_mission_mining()`.
+4. 
+
+
 ## See Also
 
 * [[core_processing.py's internals|core_processing.py]]
