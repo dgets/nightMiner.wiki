@@ -2,6 +2,8 @@ Welcome to the nightMiner wiki!
 
 This project is a rewrite of the original **Halite** contest submission I was working on for **Halite III**.  Decided to start that one over from scratch at some point, though, and this (slightly) better organized code is the result.  The old bot's code can be found in my [d4m0Turtle repository](https://github.com/dgets/d4m0Turtle).
 
+**NOTE**: This wiki is in desperate need of an update!
+
 # Current Flow
 
 The current flow design leaves quite a bit to be desired.  The conditionals are pretty nasty, so I think what I'm going to do is just go through the existing pieces, modularize them a little bit more (if necessary), and document their functions better.  After that, we'll just move on down to the _Flow Proposal_, below, and re-implement the tangled nest of conditionals that were originally pulling things together (kind of) and find a more sane way to work with things.
